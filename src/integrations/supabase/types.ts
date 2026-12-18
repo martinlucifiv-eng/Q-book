@@ -118,6 +118,48 @@ export type Database = {
         }
         Relationships: []
       }
+      consent_records: {
+        Row: {
+          accepted_at: string
+          booking_id: string | null
+          created_at: string
+          document_type: string
+          document_version: string
+          id: string
+          source: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          booking_id?: string | null
+          created_at?: string
+          document_type: string
+          document_version: string
+          id?: string
+          source: string
+          user_id: string
+        }
+        Update: {
+          accepted_at?: string
+          booking_id?: string | null
+          created_at?: string
+          document_type?: string
+          document_version?: string
+          id?: string
+          source?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consent_records_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       favorites: {
         Row: {
           created_at: string
@@ -391,6 +433,54 @@ export type Database = {
           p_notes: string
           p_provider_key: string
           p_service_id: string
+          p_time: string
+        }
+        Returns: {
+          booking_date: string
+          cancelled_by: string | null
+          created_at: string
+          customer_id: string
+          customer_name: string
+          customer_phone: string | null
+          duration_min: number
+          id: string
+          idempotency_key: string | null
+          notes: string | null
+          price: number
+          provider_application_id: string | null
+          provider_key: string
+          provider_name: string
+          reference: string
+          service_id: string
+          service_name: string
+          slot_time: string
+          status: Database["public"]["Enums"]["booking_status"]
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "bookings"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_booking_with_consent: {
+        Args: {
+          p_accept_policies: boolean
+          p_confirm_adult: boolean
+          p_customer_name: string
+          p_customer_phone: string
+          p_date: string
+          p_demo_duration: number
+          p_demo_price: number
+          p_demo_provider_name: string
+          p_demo_service_name: string
+          p_idempotency_key: string
+          p_notes: string
+          p_privacy_version: string
+          p_provider_key: string
+          p_service_id: string
+          p_terms_version: string
           p_time: string
         }
         Returns: {

@@ -11,11 +11,19 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CancellationRefundPolicyRouteImport } from './routes/cancellation-refund-policy'
+import { Route as CommunityGuidelinesRouteImport } from './routes/community-guidelines'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as ListYourBusinessRouteImport } from './routes/list-your-business'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProviderDashboardRouteImport } from './routes/provider-dashboard'
+import { Route as ProviderTermsRouteImport } from './routes/provider-terms'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ProviderProviderIdRouteImport } from './routes/provider.$providerId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -28,9 +36,35 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CancellationRefundPolicyRoute =
+  CancellationRefundPolicyRouteImport.update({
+    id: '/cancellation-refund-policy',
+    path: '/cancellation-refund-policy',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CommunityGuidelinesRoute = CommunityGuidelinesRouteImport.update({
+  id: '/community-guidelines',
+  path: '/community-guidelines',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiePolicyRoute = CookiePolicyRouteImport.update({
+  id: '/cookie-policy',
+  path: '/cookie-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ListYourBusinessRoute = ListYourBusinessRouteImport.update({
@@ -38,9 +72,19 @@ const ListYourBusinessRoute = ListYourBusinessRouteImport.update({
   path: '/list-your-business',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProviderDashboardRoute = ProviderDashboardRouteImport.update({
   id: '/provider-dashboard',
   path: '/provider-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProviderTermsRoute = ProviderTermsRouteImport.update({
+  id: '/provider-terms',
+  path: '/provider-terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -53,6 +97,11 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProviderProviderIdRoute = ProviderProviderIdRouteImport.update({
   id: '/provider/$providerId',
   path: '/provider/$providerId',
@@ -62,32 +111,56 @@ const ProviderProviderIdRoute = ProviderProviderIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/cancellation-refund-policy': typeof CancellationRefundPolicyRoute
+  '/community-guidelines': typeof CommunityGuidelinesRoute
+  '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
   '/dashboard': typeof DashboardRoute
+  '/help': typeof HelpRoute
   '/list-your-business': typeof ListYourBusinessRoute
+  '/privacy': typeof PrivacyRoute
   '/provider-dashboard': typeof ProviderDashboardRoute
+  '/provider-terms': typeof ProviderTermsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/terms': typeof TermsRoute
   '/provider/$providerId': typeof ProviderProviderIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/cancellation-refund-policy': typeof CancellationRefundPolicyRoute
+  '/community-guidelines': typeof CommunityGuidelinesRoute
+  '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
   '/dashboard': typeof DashboardRoute
+  '/help': typeof HelpRoute
   '/list-your-business': typeof ListYourBusinessRoute
+  '/privacy': typeof PrivacyRoute
   '/provider-dashboard': typeof ProviderDashboardRoute
+  '/provider-terms': typeof ProviderTermsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/terms': typeof TermsRoute
   '/provider/$providerId': typeof ProviderProviderIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/cancellation-refund-policy': typeof CancellationRefundPolicyRoute
+  '/community-guidelines': typeof CommunityGuidelinesRoute
+  '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
   '/dashboard': typeof DashboardRoute
+  '/help': typeof HelpRoute
   '/list-your-business': typeof ListYourBusinessRoute
+  '/privacy': typeof PrivacyRoute
   '/provider-dashboard': typeof ProviderDashboardRoute
+  '/provider-terms': typeof ProviderTermsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
+  '/terms': typeof TermsRoute
   '/provider/$providerId': typeof ProviderProviderIdRoute
 }
 export interface FileRouteTypes {
@@ -95,42 +168,74 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/cancellation-refund-policy'
+    | '/community-guidelines'
+    | '/contact'
+    | '/cookie-policy'
     | '/dashboard'
+    | '/help'
     | '/list-your-business'
+    | '/privacy'
     | '/provider-dashboard'
+    | '/provider-terms'
     | '/reset-password'
     | '/search'
+    | '/terms'
     | '/provider/$providerId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
+    | '/cancellation-refund-policy'
+    | '/community-guidelines'
+    | '/contact'
+    | '/cookie-policy'
     | '/dashboard'
+    | '/help'
     | '/list-your-business'
+    | '/privacy'
     | '/provider-dashboard'
+    | '/provider-terms'
     | '/reset-password'
     | '/search'
+    | '/terms'
     | '/provider/$providerId'
   id:
     | '__root__'
     | '/'
     | '/admin'
+    | '/cancellation-refund-policy'
+    | '/community-guidelines'
+    | '/contact'
+    | '/cookie-policy'
     | '/dashboard'
+    | '/help'
     | '/list-your-business'
+    | '/privacy'
     | '/provider-dashboard'
+    | '/provider-terms'
     | '/reset-password'
     | '/search'
+    | '/terms'
     | '/provider/$providerId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  CancellationRefundPolicyRoute: typeof CancellationRefundPolicyRoute
+  CommunityGuidelinesRoute: typeof CommunityGuidelinesRoute
+  ContactRoute: typeof ContactRoute
+  CookiePolicyRoute: typeof CookiePolicyRoute
   DashboardRoute: typeof DashboardRoute
+  HelpRoute: typeof HelpRoute
   ListYourBusinessRoute: typeof ListYourBusinessRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProviderDashboardRoute: typeof ProviderDashboardRoute
+  ProviderTermsRoute: typeof ProviderTermsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
+  TermsRoute: typeof TermsRoute
   ProviderProviderIdRoute: typeof ProviderProviderIdRoute
 }
 
@@ -150,11 +255,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cancellation-refund-policy': {
+      id: '/cancellation-refund-policy'
+      path: '/cancellation-refund-policy'
+      fullPath: '/cancellation-refund-policy'
+      preLoaderRoute: typeof CancellationRefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community-guidelines': {
+      id: '/community-guidelines'
+      path: '/community-guidelines'
+      fullPath: '/community-guidelines'
+      preLoaderRoute: typeof CommunityGuidelinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookie-policy': {
+      id: '/cookie-policy'
+      path: '/cookie-policy'
+      fullPath: '/cookie-policy'
+      preLoaderRoute: typeof CookiePolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/list-your-business': {
@@ -164,11 +304,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ListYourBusinessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/provider-dashboard': {
       id: '/provider-dashboard'
       path: '/provider-dashboard'
       fullPath: '/provider-dashboard'
       preLoaderRoute: typeof ProviderDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/provider-terms': {
+      id: '/provider-terms'
+      path: '/provider-terms'
+      fullPath: '/provider-terms'
+      preLoaderRoute: typeof ProviderTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -185,6 +339,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/provider/$providerId': {
       id: '/provider/$providerId'
       path: '/provider/$providerId'
@@ -198,11 +359,19 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  CancellationRefundPolicyRoute: CancellationRefundPolicyRoute,
+  CommunityGuidelinesRoute: CommunityGuidelinesRoute,
+  ContactRoute: ContactRoute,
+  CookiePolicyRoute: CookiePolicyRoute,
   DashboardRoute: DashboardRoute,
+  HelpRoute: HelpRoute,
   ListYourBusinessRoute: ListYourBusinessRoute,
+  PrivacyRoute: PrivacyRoute,
   ProviderDashboardRoute: ProviderDashboardRoute,
+  ProviderTermsRoute: ProviderTermsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
+  TermsRoute: TermsRoute,
   ProviderProviderIdRoute: ProviderProviderIdRoute,
 }
 export const routeTree = rootRouteImport

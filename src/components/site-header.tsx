@@ -169,10 +169,21 @@ export function SiteHeader() {
   );
 }
 
+const legalLinks = [
+  { to: "/terms", label: "Terms of Service" },
+  { to: "/privacy", label: "Privacy Policy" },
+  { to: "/cancellation-refund-policy", label: "Cancellations & refunds" },
+  { to: "/provider-terms", label: "Provider Terms" },
+  { to: "/community-guidelines", label: "Community guidelines" },
+  { to: "/cookie-policy", label: "Cookie Policy" },
+  { to: "/contact", label: "Contact & grievances" },
+  { to: "/help", label: "Help / FAQ" },
+] as const;
+
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-5">
         <div>
           <BrandLockup />
           <p className="mt-4 max-w-xs text-sm text-muted-foreground">
@@ -185,7 +196,28 @@ export function SiteFooter() {
           items={["Beauty & spa", "Healthcare", "Home services", "Fitness"]}
         />
         <FooterCol title="For business" items={["List your business", "Pricing", "Partner support", "Success stories"]} />
-        <FooterCol title="Company" items={["About Q", "Careers", "Privacy", "Terms"]} />
+        <FooterCol title="Company" items={["About Q", "Careers"]} />
+        <div>
+          <h4 className="text-sm font-semibold">Legal &amp; support</h4>
+          <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+            {legalLinks.map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} className="inline-flex min-h-6 items-center transition-colors hover:text-foreground">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("q:open-cookie-settings"))}
+                className="inline-flex min-h-6 items-center text-left transition-colors hover:text-foreground"
+              >
+                Cookie settings
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
       <div className="border-t border-border px-4 py-6 text-center text-xs text-muted-foreground">
         © {new Date().getFullYear()} Q Technologies Pvt. Ltd. · Chandigarh · Bangalore
